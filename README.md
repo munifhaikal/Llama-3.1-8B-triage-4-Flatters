@@ -85,6 +85,10 @@ python serving/inference.py
 
 Enter a customer message when prompted. The script loads [`data/system_prompt.txt`](data/system_prompt.txt) with `max_seq_length=512`, 4-bit inference loading (`load_in_4bit=True`), and deterministic greedy decoding (`do_sample=False`).
 
+**Sample inference output (Google Colab T4 GPU — 10 diverse messages, 10/10 valid JSON):**
+
+![Sample inference output on 10 diverse messages](assets/inference_test.png)
+
 ### Unsloth Studio
 
 1. Load `munifhaikal/Llama-3.1-8B-triage-4-Flatters` alongside its base model `unsloth/Llama-3.1-8B-Instruct` in the **Chat** tab.
@@ -244,7 +248,7 @@ Fine-tuning lifted urgency accuracy by **+53 pp** (40% → 93%), overall three-f
 ├── LICENSE
 ├── .gitignore
 ├── requirements.txt
-├── assets/             # Comparison bar chart and training curves
+├── assets/             # Comparison chart, training curves, and inference screenshot
 ├── config/             # Training configuration (training_settings.json)
 ├── data/               # Training dataset, blind test questions, system prompt
 ├── scripts/            # Data preparation and evaluation scripts
