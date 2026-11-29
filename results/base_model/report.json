@@ -14,8 +14,8 @@
         "needs_human_correct": 59,
         "needs_human_recall": 95,
         "needs_human_precision": 58,
-        "valid_json_shape": 99,
-        "json_compliance": 9,
+        "json_compliance": 99,
+        "json_only_no_extra_text": 9,
         "hard_examples_score": 30,
         "standard_examples_score": 33
     },

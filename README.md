@@ -20,7 +20,7 @@ A fine-tuned `unsloth/Llama-3.1-8B-Instruct` model that classifies customer mess
 
 ## Overview
 
-Customer service teams need to identify the type and urgency of incoming messages and determine whether human intervention is required. This project fine-tunes `unsloth/Llama-3.1-8B-Instruct` for an online retail shop in Malaysia to output strict single-object JSON triage records covering `category`, `urgency`, and `needs_human`. Compared with the untuned Llama 3.1 8B baseline on the 100-row blind evaluation set (24 standard, 76 hard), the fine-tuned adapter raised overall three-field exact match from 31% to **77%** (+46 pp), urgency accuracy from 40% to **93%** (+53 pp), hard-example accuracy from 30% to **76%** (+46 pp), and strict JSON-only compliance from 9% to **100%** (+91 pp).
+Customer service teams need to identify the type and urgency of incoming messages and determine whether human intervention is required. This project fine-tunes `unsloth/Llama-3.1-8B-Instruct` for an online retail shop in Malaysia to output strict single-object JSON triage records covering `category`, `urgency`, and `needs_human`. Compared with the untuned Llama 3.1 8B baseline on the 100-row blind evaluation set (24 standard, 76 hard), the fine-tuned adapter raised overall three-field exact match from 31% to **77%** (+46 pp), urgency accuracy from 40% to **93%** (+53 pp), hard-example accuracy from 30% to **76%** (+46 pp), and valid JSON compliance from 99% to **100%** (+1 pp).
 
 **Illustrative input**
 
@@ -50,12 +50,12 @@ Measured on the **100 held-out blind test examples** (24 standard, 76 hard; neve
 | Category accuracy | 84% | **90%** | +6 |
 | Urgency accuracy | 40% | **93%** | +53 |
 | `needs_human` recall | **95%** | 87% | -8 |
-| JSON-only compliance (no extra text) | 9% | **100%** | +91 |
+| JSON compliance (valid JSON shape) | 99% | **100%** | +1 |
 | Hard examples score (`Hard (76)`) | 30% | **76%** | +46 |
 
 ![Base model against fine-tuned model](assets/comparison.png)
 
-Strict JSON-only compliance showed the largest gain (**+91 percentage points**, rising from 9% to 100%): although the untuned baseline produced valid JSON in **99%** of responses, it wrapped nearly every output in Markdown code fences or extra prose. Overall three-field exact match rose by **+46 pp** (31% to 77%), urgency accuracy jumped by **+53 pp** (40% to 93%), and hard-example accuracy improved by **+46 pp** (30% to 76%). Note that the untuned baseline's 95% `needs_human` recall came from heavy over-escalation (its `needs_human` precision was **58%** and overall `needs_human` accuracy was **59%**; standard-slice exact match was **33%**).
+Urgency accuracy showed the largest gain (**+53 percentage points**, rising from 40% to 93%), followed by overall three-field exact match (**+46 pp**, 31% to 77%) and hard-example accuracy (**+46 pp**, 30% to 76%), while valid JSON compliance reached **100%** (up from 99%, +1 pp). Note that on the stricter *only the JSON, no extra text* check, the untuned baseline scored **9%** because it wrapped almost every response in Markdown code fences or extra prose; similarly, its 95% `needs_human` recall came from heavy over-escalation (**58%** precision and **59%** overall `needs_human` accuracy; standard-slice exact match was **33%**).
 
 ## Quick start
 
@@ -234,7 +234,7 @@ python scripts/auto_eval.py --test /path/to/labelled_test.jsonl \
 
 **Error analysis**
 
-Fine-tuning lifted overall three-field exact match by **+46 pp** (31% → 77%), urgency accuracy by **+53 pp** (40% → 93%), hard-example accuracy by **+46 pp** (30% → 76%), and strict JSON-only compliance by **+91 pp** (9% → 100%). On the official baseline scorecard, the untuned model routinely failed by wrapping JSON in Markdown fences or prose (e.g., writing a poem when asked on `Q074` or adding French text on `Q093`), over-escalating routine messages (`Q018`, `Q006`, `Q075`, yielding 95% recall at just 58% precision), falling for Malay prompt injection (`Q050`), and missing polite sarcasm on a smoke hazard (`Q020`). After fine-tuning, formatting leaks are eliminated (100% JSON-only), but **13%** of escalation cases (`needs_human: true`) are still missed (87% recall vs. the over-flagging baseline's 95%), and the hard-slice score stands at **76%** (category accuracy **90%**), pointing to remaining difficulty on subtle multi-issue tie-breaks, indirect follow-ups, and unseen languages.
+Fine-tuning lifted urgency accuracy by **+53 pp** (40% → 93%), overall three-field exact match by **+46 pp** (31% → 77%), hard-example accuracy by **+46 pp** (30% → 76%), and valid JSON compliance from 99% to **100%** (+1 pp). On the official baseline scorecard, the untuned model also scored only **9%** on *only the JSON, no extra text* (wrapping outputs in Markdown fences or prose, e.g., writing a poem on `Q074` or adding French text on `Q093`), over-escalated routine messages (`Q018`, `Q006`, `Q075`, yielding 95% recall at just 58% precision), fell for Malay prompt injection (`Q050`), and missed polite sarcasm on a smoke hazard (`Q020`). After fine-tuning, valid JSON reaches **100%**, but **13%** of escalation cases (`needs_human: true`) are still missed (87% recall vs. the over-flagging baseline's 95%), and the hard-slice score stands at **76%** (category accuracy **90%**), pointing to remaining difficulty on subtle multi-issue tie-breaks, indirect follow-ups, and unseen languages.
 
 ## Repository structure
 
