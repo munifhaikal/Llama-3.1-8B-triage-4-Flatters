@@ -1,0 +1,29 @@
+{
+    "base_model": "unsloth/Llama-3.1-8B-Instruct",
+    "training_tool": "Unsloth Studio",
+    "tool_version": null,
+    "training_method": "LoRA",
+    "quantization": "None (16-bit LoRA)",
+    "training_parameters": {
+        "learning_rate": 0.0001,
+        "lr_scheduler_type": "cosine",
+        "num_train_epochs": 3,
+        "max_seq_length": 512,
+        "per_device_train_batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "weight_decay": 0.02
+    },
+    "lora_parameters": {
+        "r": 16,
+        "lora_alpha": 32,
+        "lora_dropout": 0.05,
+        "use_rslora": true,
+        "target_modules": "all-linear"
+    },
+    "hardware": {
+        "gpu": "NVIDIA L4",
+        "vram_gb": 22
+    },
+    "training_time": "8 minutes 6 seconds",
+    "export_method": "LoRA Only"
+}

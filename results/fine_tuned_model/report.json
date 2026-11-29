@@ -1,0 +1,13 @@
+{
+    "base_model": "unsloth/Llama-3.1-8B-Instruct",
+    "training_method": "LoRA",
+    "evaluation_metrics": {
+        "overall_score": 77,
+        "category_accuracy": 90,
+        "urgency_accuracy": 93,
+        "needs_human_recall": 87,
+        "json_compliance": 100,
+        "hard_examples_score": 76
+    },
+    "metric_unit": "percentage"
+}

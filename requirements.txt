@@ -1,0 +1,9 @@
+unsloth
+torch
+transformers
+peft
+accelerate
+bitsandbytes
+datasets
+huggingface_hub
+requests
